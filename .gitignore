@@ -1,4 +1,14 @@
 /game/
+# Keep original files out even if copied to the project root or public/.
+*.[eE][xX][eE]
+*.[cC][uU][rR]
+*.[vV][gG][aA]
+*.[dD][rR][vV]
+*.[mM][aA][tT]
+*.[pP][cC]1
+*.[dD][uU][rR]
+*.[mM][dD][iI]
+*.[vV][oO][cC]
 /node_modules/
 /dist/
 .DS_Store

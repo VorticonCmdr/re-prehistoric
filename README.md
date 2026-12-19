@@ -2,6 +2,12 @@
 
 Play Prehistorik in a browser with the [WebAssembly port](port/README.md), or browse the original DOS assets with the JavaScript viewer.
 
+**[Play online](https://www.decompile.tools/re-prehistoric/game.html)** · **[Open the asset viewer](https://www.decompile.tools/re-prehistoric/viewer.html)**
+
+Bring your own DOS copy. Select `HISTORIK.EXE`, `FILESA.CUR`, `FILESA.VGA`, `FILESB.CUR` and `FILESB.VGA` together in the browser. The game files stay on your device.
+
+The [Pages workflow](.github/workflows/pages.yml) builds and tests each push to `main` without the DOS files. It checks the output and deploys only `dist/`. The LAN server is for local use only.
+
 ## Run locally
 
 Use Node.js 22.12 or newer, and stable Rust with Cargo. The player builds directly from Rust and has no C build step.
