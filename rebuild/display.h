@@ -1,0 +1,61 @@
+/* Screen geometry. Pitch is bytes per scanline in one bank or plane. */
+enum {
+  SCREEN_WIDTH = 320, SCREEN_ROWS = 200, LAST_X = SCREEN_WIDTH - 1,
+  LAST_Y = SCREEN_ROWS - 1, MID_X = 160, MID_Y = 100, PLANE_PITCH = 40, CGA_PITCH = 80,
+  TANDY_PITCH = 160, BANK_SHIFT = 13, BANK_BYTES = 8192, TANDY_BANK_MASK = 3,
+  PLANE_BYTES = 8000, PALETTE_SIZE = 16, HALF_PALETTE = 8, DAC_ENTRIES = 256,
+  DAC_MAX = 63, COLOR_MASK = 15, COLOR_PLANES = 4, MASKED_PLANES = 5,
+  CURSOR_WIDTH = 16, CURSOR_ROWS = 12, MONO_BANK_FLAG = 128
+};
+#define CGA_WRAP (BANK_BYTES - CGA_PITCH)
+#define TANDY_WRAP (3 * BANK_BYTES - TANDY_PITCH)
+#define SINGLE_BYTE_RECT 0x7777
+#define CGA_INK_ONE 0x5555
+#define CGA_INK_TWO 0xaaaa
+#define CGA_INK_THREE 0xffff
+
+/* Real-mode far pointers and segment words have different representations. */
+#define MONO_RAM 0xb0000000UL
+#define COLOR_RAM 0xb8000000UL
+#define VGA_RAM 0xa0000000UL
+#define VGA_SEG 0xa000
+#define COLOR_SEG 0xb800
+enum videoMode {
+  MODE_TEXT = 3, MODE_CGA = 4, MODE_CGA_ALT = 5, MODE_MONO_TEXT = 7, MODE_TANDY = 9,
+  MODE_PLANAR = 0x0d, MODE_EGA_350 = 0x10, MODE_VGA_480 = 0x12, MODE_VGA = 0x13
+};
+enum displayPort {
+  MONO_INDEX = 0x3b4, MONO_DATA = 0x3b5, MONO_CONTROL = 0x3b8, MONO_STATUS = 0x3ba,
+  MONO_CONFIG = 0x3bf, SEQ_INDEX = 0x3c4, SEQ_DATA = 0x3c5, GC_INDEX = 0x3ce,
+  GC_DATA = 0x3cf, VIDEO_STATUS = 0x3da
+};
+enum displayRegister {
+  GC_SET_RESET = 0, GC_ENABLE_SET_RESET = 1, GC_ROTATE = 3, GC_READ_MAP = 4,
+  GC_MODE = 5, GC_BIT_MASK = 8, SEQ_MAP_MASK = 2
+};
+enum {
+  RETRACE_BIT = 8, MONO_RETRACE = 128, ALL_PLANES = 15, ALL_BITS = 255, NO_PLANES = 0,
+  WRITE_CPU = 0, WRITE_LATCH = 1, ROP_COPY = 0, ROP_XOR = 24
+};
+
+enum pageEffect {
+  COPY_PLAIN = 0, COPY_FADE = 2, COPY_WIPE = 7
+};
+
+/* Pixels per byte and the shifts used to convert screen X to a byte offset. */
+enum {
+  BITS_PER_BYTE = 8, FIRST_BIT = 0x80, PLANE_PIXELS = BITS_PER_BYTE,
+  CGA_PIXELS = 4, TANDY_PIXELS = 2, PLANE_X_SHIFT = 3,
+  CGA_X_SHIFT = 2, TANDY_X_SHIFT = 1, PLANE_X_MASK = PLANE_PIXELS - 1,
+  CGA_BANKS = 2, TANDY_BANKS = 4, TANDY_ROW_SHIFT = 2
+};
+
+enum {
+  CGA_COLORS = 4, CGA_COLOR_MASK = 3, RGB_STRIDE = 3, MONO_GRAPHICS = 10,
+  SPRITE_OPAQUE = 128, CGA_GROUP_BYTES = 2, TANDY_GROUP_BYTES = 4, BIT_INDEX_MASK = 7
+};
+
+enum {
+  TEXT_CELLS = 2000, TEXT_MID_X = 40, BLINK_SHIFT = 7, BRIGHT_TEXT = 8,
+  TEXT_COLUMNS = 80
+};

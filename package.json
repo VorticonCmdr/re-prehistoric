@@ -1,0 +1,21 @@
+{
+  "name": "prehistorik-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test",
+    "wasm": "cargo build --locked --manifest-path port/Cargo.toml --release --target wasm32-unknown-unknown && node port/install.js",
+    "predev": "npm run wasm",
+    "prebuild": "npm run wasm",
+    "pretest": "npm run wasm",
+    "lan": "npm run build:lan && node port/lan.js",
+    "build:lan": "npm run wasm && vite build --mode lan --outDir port/target/lan"
+  },
+  "devDependencies": {
+    "vite": "^8.3.2"
+  }
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#131518">
+  <title>Prehistorik • Play</title>
+  <link rel="stylesheet" href="./src/game.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#f3b348" d="M2 5h2v2h2v2H4v2H2V9H0V7h2zM19 18h2v-2h1v2h2v2h-2v2h-1v-2h-2z"/>
+          <path fill="#b86d34" d="M2 20h2v-2h2v-2h2v-2h2v-2h2v-2h2V8h2V6h2V4h2v2h2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2H8v2H6v2H2z"/>
+          <path fill="#ffd46c" d="M2 20h2v-2h2v-2h2v-2h2v-2h2v2h-2v2H8v2H6v2H4v2H2z"/>
+          <path fill="#e7e0c8" d="M11 3h2V1h7v2h2v2h2v6h-2v2h-3v2h-5v-2h-2v-2h-2V9H8V5h3z"/>
+          <path fill="#a49e8c" d="M10 9h4v2h5V9h3V5h2v6h-2v2h-3v2h-5v-2h-2v-2h-2z"/>
+          <path fill="#fff9dd" d="M11 5h3V3h4v2h-3v2h-4z"/>
+        </svg>
+        <span>Prehistorik</span>
+      </h1>
+      <a href="./viewer.html">Asset viewer <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+    </header>
+    <section id="player" aria-label="Game player">
+      <div id="screen">
+        <canvas width="320" height="200" tabindex="0" aria-label="Prehistorik game screen"></canvas>
+        <div id="cover">
+          <h2 id="heading">Loading…</h2>
+          <p id="status" role="status"></p>
+          <label class="choose" hidden>Choose game files<input type="file" multiple accept=".exe,.vga,.cur"></label>
+        </div>
+      </div>
+      <div id="bar">
+        <button id="play" disabled>
+          <svg viewBox="0 0 24 24"><path id="playIcon" fill="currentColor" stroke="none" d="M5 3v18l15-9z"/></svg>
+          <span>Play game</span>
+        </button>
+        <button id="stop" title="Return to launcher (Esc)" aria-label="Return to launcher" hidden>
+          <svg viewBox="0 0 24 24"><path d="M4 10V4m0 6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg>
+        </button>
+        <span id="hint" role="status"></span>
+        <label id="sound"><select aria-label="Sound hardware">
+          <option value="S">Sound Blaster</option>
+          <option value="A">AdLib</option>
+          <option value="I">PC speaker</option>
+          <option value="R">MT-32 MIDI out</option>
+          <option value="N">No sound</option>
+        </select></label>
+        <button id="volume" title="Mute (M)" aria-label="Mute" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+        </button>
+        <button id="expand" title="Fullscreen (F)" aria-label="Fullscreen">
+          <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+        </button>
+      </div>
+      <div id="touch" hidden>
+        <div><button data-key="1" aria-label="Move left">←</button><button data-key="2" aria-label="Move right">→</button></div>
+        <div><button data-key="8" aria-label="Down">↓</button><button data-key="4" aria-label="Jump">↑</button><button data-key="16">Club</button></div>
+      </div>
+    </section>
+    <footer>
+      <span><kbd>←</kbd><kbd>→</kbd> Move</span>
+      <span><kbd>↑</kbd> Jump</span>
+      <span><kbd>↓</kbd> Enter</span>
+      <span><kbd>Space</kbd> Swing</span>
+      <span><kbd>F10</kbd> Pause</span>
+    </footer>
+  </main>
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>

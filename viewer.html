@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#18191e">
+  <title>Prehistorik · Asset Explorer</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <h1>
+      <svg class="club" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="#342325" d="M1 25h3v-2h3v-3h3v-4h2v-5h2V8h3V5h3V3h8v2h2v2h2v7h-3v3h-3v3h-5v2h-5v2h-4v3H9v3H7v2H2v-2H0v-4h1z"/>
+        <path fill="#b15b2e" d="M2 26h3v-2h3v-3h3v-4h2v-5h2V9h3V6h3V4h6v2h2v2h2v5h-3v3h-3v3h-5v2h-5v2h-4v3H8v3H6v2H3v-2H2z"/>
+        <path fill="#ef983c" d="M2 26h3v-2h3v-3h3v-4h2v-5h2V9h3V6h3V4h6v2h2v4h-3v3h-3v3h-5v2h-3v2h-3v3H9v2H7v2H4v2H2z"/>
+        <path fill="#ffd477" d="M13 16v-4h2V9h3V6h3V4h5v2h-4v2h-3v3h-3v3h-1v2zM2 26h3v2H2zM10 19h2v2h-2z"/>
+        <path fill="#743b2a" d="M19 11h2V9h2v4h-2v2h-3v-2h1zM25 14h2v2h-2zM14 18h3v2h-3zM6 24h2v2H6z"/>
+        <path fill="#e1d6b8" d="M12 12H8v-2H6V8h5v1h3v3zM21 5V2h2V0h2v5zM29 11h3v3h-3zM19 19h3v5h-2v-2h-1z"/>
+        <path fill="#fff6d8" d="M6 8h5v1h2v1H8V9H6zM21 2h2v2h-2zM21 19h1v4h-1z"/>
+      </svg>
+      <span id="wordmark">Prehistorik</span><span class="subtitle">Asset Explorer</span>
+    </h1>
+    <nav class="modes" aria-label="Explorer views">
+      <button id="assets-mode" aria-pressed="true"><i data-icon="sprite"></i>Assets</button>
+      <button id="levels-mode" aria-pressed="false"><i data-icon="map"></i>Levels</button>
+    </nav>
+    <div class="actions">
+      <button id="open" class="button" aria-label="Open files" title="Open archives or individual files"><i data-icon="folder"></i><span>Open files</span></button>
+      <a class="button primary" href="./game.html" aria-label="Play game"><i data-icon="game"></i><span>Play game</span></a>
+    </div>
+    <input id="files" type="file" hidden multiple accept=".cur,.vga,.mat,.pc1,.voc,.mdi,.dur,.exe,.cfg,.drv,.bat,.ba1">
+  </header>
+  <div id="status" role="status" hidden><span></span><button aria-label="Dismiss message"><i data-icon="close"></i></button></div>
+  <main hidden>
+    <button id="shade" tabindex="-1" aria-label="Close asset browser"></button>
+    <aside aria-label="Asset browser" id="browser">
+      <div class="filters">
+        <div class="row heading">
+          <h2>Assets <span id="count" aria-live="polite"></span></h2>
+          <button id="sort" class="icon" aria-label="Sort by name" title="Sort by name" aria-pressed="false"><i data-icon="sort"></i></button>
+          <button id="close" class="icon mobile" aria-label="Close asset browser"><i data-icon="close"></i></button>
+        </div>
+        <label class="search"><i data-icon="search"></i><input id="search" type="search" placeholder="Search assets…" aria-label="Search assets" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+        <div class="row">
+          <label class="select"><select id="filter" aria-label="Asset type"></select><i data-icon="down"></i></label>
+          <label class="select"><select id="source" aria-label="Source archive"></select><i data-icon="down"></i></label>
+        </div>
+        <div id="shortcuts" aria-label="Quick filters" role="group" hidden></div>
+      </div>
+      <div id="list" aria-label="Assets"></div>
+      <div class="foot">
+        <span id="summary"></span>
+        <button id="load" class="icon" aria-label="Reload local game files" title="Reload local game files"><i data-icon="reload"></i></button>
+      </div>
+    </aside>
+    <section id="workspace" aria-label="Inspector">
+      <div class="mobile mobile-bar">
+        <button class="button" id="browse" aria-controls="browser" aria-expanded="false"><i data-icon="panel"></i>Browse assets</button>
+        <span id="index"></span>
+      </div>
+      <div id="detail"></div>
+      <div id="strip" class="mobile" aria-label="Nearby assets"></div>
+    </section>
+    <section id="levels" hidden aria-label="Levels"></section>
+  </main>
+  <section id="start">
+    <div class="dropbox">
+      <svg viewBox="0 0 44 36" class="folder" aria-hidden="true" shape-rendering="crispEdges">
+        <path fill="#bc6828" d="M0 5h2V3h14v2h4v3h16v2h2v23H0z"/>
+        <path fill="#ffd069" d="M0 5h16v2h4v3h16v3H3v18H0z"/>
+        <path fill="#8386b7" d="M6 11h6V8h6v4h14v2h6v15H6z"/>
+        <path fill="#eee7d2" d="M8 16h26v12H8z"/>
+        <path fill="#df8936" d="M0 33h2v-5h2v-6h2v-5h2v-2h34v2h2v5h-2v6h-2v5h-2v2H0z"/>
+        <path fill="#ffbe54" d="M2 33v-5h2v-6h2v-5h2v-2h34v5h-2v6h-2v5h-2v2z"/>
+        <path fill="#ffe195" d="M8 15h34v2H8v5H6v-5h2zM4 22h2v6H4z"/>
+      </svg>
+      <h2>Open your game archives</h2>
+      <p>Drop the .CUR and .VGA files here to explore artwork, sprites, music and sound effects.</p>
+      <button id="choose" class="button primary"><i data-icon="folder"></i>Choose archives</button>
+      <small>Include HISTORIK.EXE for animations, enemies, palettes, text and levels. Files stay in your browser.</small>
+    </div>
+  </section>
+  <div id="drop" hidden>Drop files to open a new collection</div>
+  <div id="toast" role="status"></div>
+  <script type="module" src="./src/viewer.js"></script>
+</body>
+</html>

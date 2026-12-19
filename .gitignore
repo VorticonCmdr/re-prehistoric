@@ -1,0 +1,12 @@
+/game/
+/node_modules/
+/dist/
+.DS_Store
+
+/rebuild/build/
+/rebuild/tc/
+/rebuild/__pycache__/
+/rebuild/local/
+
+/port/target/
+/src/generated/
